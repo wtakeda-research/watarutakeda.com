@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
 import re
 import shutil
 import sys
@@ -154,6 +155,27 @@ def fill(text: str, values: dict, root: str, where: str) -> str:
     return TOKEN.sub(repl, text)
 
 
+def person_jsonld(site: dict, cfg: dict, domain: str) -> str:
+    """schema.org Person data so search engines link the site to the same person's profiles."""
+    same_as = [site[k] for k in ("google_scholar", "orcid", "researchgate", "linkedin", "github") if site.get(k)]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": cfg["en"]["name"],
+        "alternateName": cfg["ja"].get("name") or None,
+        "url": f"https://{domain}/",
+        "image": f"https://{domain}/static/img/headshot.jpg",
+        "jobTitle": "Postdoctoral Research Associate",
+        "worksFor": {"@type": "CollegeOrUniversity", "name": "University of Arizona"},
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Arizona"},
+                     {"@type": "CollegeOrUniversity", "name": "Coe College"}],
+        "email": f"mailto:{site['email']}" if site.get("email") else None,
+        "sameAs": same_as,
+    }
+    data = {k: v for k, v in data.items() if v}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
 def build() -> None:
     cfg = tomllib.loads((CONTENT / "site.toml").read_text(encoding="utf-8"))
     pubs = tomllib.loads((CONTENT / "publications.toml").read_text(encoding="utf-8"))
@@ -210,6 +232,7 @@ def build() -> None:
                 "nav": render_nav(lang, page, t),
                 "banner": render_banner(page, values),
                 "canonical": public_url(domain, lang, page),
+                "jsonld": person_jsonld(site, cfg, domain) if page == "index" else "",
                 "url_en": public_url(domain, "en", page),
                 "url_ja": public_url(domain, "ja", page),
                 "switch_href": switch_href,
@@ -234,7 +257,7 @@ def build() -> None:
                     f'<p><a href="/index.html">{esc(t["back_home"])}</a> · '
                     f'<a href="/ja/index.html">{esc(cfg["ja"]["back_home"])}</a></p>'),
         "page_title": esc(t["not_found_title"]), "nav": "", "banner": "",
-        "canonical": f"https://{domain}/404.html", "url_en": f"https://{domain}/",
+        "canonical": f"https://{domain}/404.html", "jsonld": "", "url_en": f"https://{domain}/",
         "url_ja": f"https://{domain}/ja/", "switch_href": "/ja/index.html",
         "switch_lang": "ja", "switch_label": esc(cfg["ja"]["lang_name"]), "year": year, "theme": THEME,
     })
