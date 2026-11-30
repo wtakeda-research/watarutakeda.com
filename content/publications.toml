@@ -1,0 +1,72 @@
+# Publications. The build groups them by year (newest first) and keeps this order within a year.
+# Copy a block for each new paper. Your name is bolded automatically when it matches `self_names`.
+#
+# [[pub]]
+# authors = "W. Takeda, A. Coauthor, P. Lucas"
+# title   = "Title of the paper"
+# venue   = "Journal Name 12, 345 (2026)"
+# year    = 2026
+# doi     = "10.xxxx/xxxxx"            # optional
+# url     = ""                          # optional: article page, used when there is no DOI
+# pdf     = ""                          # optional: path under static/, e.g. "files/paper.pdf"
+# note    = ""                          # optional: e.g. "Open access" / "Under review"
+
+self_names = ["W. Takeda", "Wataru Takeda"]
+
+[[pub]]
+authors = "A. Basu, W. Takeda, A. Alù, K. Runge, P. A. Deymier"
+title   = "Design principles for engineering topology in composites"
+venue   = "Physical Review B 114, 264108 (2026)"
+year    = 2026
+doi     = "10.1103/m1xs-qpdm"
+
+[[pub]]
+authors = "W. Takeda, S. Biswas, Q. Wang, S. Jiang, P. Deymier, P. Lucas"
+title   = "Laser micromachining of phononic crystals and waveguides in borosilicate glass"
+venue   = "Journal of Applied Physics 140, 175104 (2026)"
+year    = 2026
+doi     = "10.1063/5.0345816"
+
+[[pub]]
+authors = "W. Takeda, P. Lucas"
+title   = "Relationship between enthalpy fluctuation and nonexponential relaxation in glass-forming liquids"
+venue   = "Materials Advances 7, 5729–5738 (2026)"
+year    = 2026
+doi     = "10.1039/D6MA00442C"
+note    = "Open access"
+
+[[pub]]
+authors = "F. Najmi, H. Yawit, W. Takeda, A. Basu, S. Biswas, Z. Mutlu, P. Lucas, K. Muralidharan, A. Alù, K. Runge, P. A. Deymier"
+title   = "Composite superlattice radio-frequency surface-acoustic-wave devices"
+venue   = "Physical Review Applied 25, 054035 (2026)"
+year    = 2026
+doi     = "10.1103/p8q7-r6ck"
+
+[[pub]]
+authors = "W. Takeda, P. Lucas"
+title   = "A model of heterogeneous undercooled liquid and glass accounting for temperature-dependent nonexponentiality and enthalpy fluctuation"
+venue   = "The Journal of Chemical Physics 160, 174504 (2024)"
+year    = 2024
+doi     = "10.1063/5.0196812"
+
+[[pub]]
+authors = "P. Lucas, W. Takeda, J. Pries, J. Benke-Jacob, M. Wuttig"
+title   = "Fast crystallization below the glass transition temperature in hyperquenched systems"
+venue   = "The Journal of Chemical Physics 158, 054502 (2023)"
+year    = 2023
+doi     = "10.1063/5.0136306"
+
+[[pub]]
+authors = "E. A. King, S. Sen, W. Takeda, C. Boussard-Plédel, B. Bureau, J.-P. Guin, P. Lucas"
+title   = "Extended aging of Ge–Se glasses below the glass transition temperature"
+venue   = "The Journal of Chemical Physics 154, 164502 (2021)"
+year    = 2021
+doi     = "10.1063/5.0050474"
+
+[[pub]]
+authors = "W. Takeda, C. J. Wilkinson, S. A. Feller, J. C. Mauro"
+title   = "Topological constraint model of high lithium content borate glasses"
+venue   = "Journal of Non-Crystalline Solids: X 3, 100028 (2019)"
+year    = 2019
+doi     = "10.1016/j.nocx.2019.100028"
+note    = "Open access"

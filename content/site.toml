@@ -1,0 +1,59 @@
+# Site-wide settings and text. Edit this file, then run:  python3 tools/build_site.py
+# Anything containing "TODO" is reported by the build so nothing unfinished goes live unnoticed.
+
+[site]
+domain = "watarutakeda.com"
+theme = "sunset"                        # banner colours: "sunset" (original) or "redblue"
+email = "wtakeda@arizona.edu"
+google_scholar = "https://scholar.google.com/citations?user=bTRjAuwAAAAJ"
+orcid = "https://orcid.org/0000-0002-2002-8751"
+researchgate = "https://www.researchgate.net/profile/Wataru-Takeda"
+github = ""                             # e.g. "https://github.com/yourname"
+linkedin = "https://www.linkedin.com/in/wataru-takeda-732439171/"                           # e.g. "https://www.linkedin.com/in/yourname"
+# Optional files (the build shows them automatically when present):
+#   static/img/headshot.jpg   -> photo on the home page (square, ~600x600 px)
+#   static/files/cv.pdf       -> "Download CV" button on the CV page
+
+[en]
+lang_name = "English"
+name = "Wataru Takeda"
+role = "Postdoctoral Research Associate"
+affiliation = "Department of Materials Science and Engineering, University of Arizona"
+tagline = "Glass relaxation · Crystallization · Topological acoustics & phononics"
+description = "Wataru Takeda – materials scientist working on glass relaxation, supercooled liquids, crystallization, light–matter interaction, topological acoustics, and phononics at the University of Arizona."
+nav_index = "Home"
+nav_research = "Research"
+nav_publications = "Publications"
+nav_cv = "CV"
+title_research = "Research"
+title_publications = "Publications"
+title_cv = "Curriculum Vitae"
+email_label = "Email"
+footer = "Department of Materials Science and Engineering, University of Arizona, Tucson, AZ, USA"
+download_cv = "Download full CV (PDF)"
+no_publications = "The publication list is being updated. Please see Google Scholar for a complete list."
+not_found_title = "Page not found"
+not_found_text = "Sorry, this page does not exist."
+back_home = "Back to home"
+
+[ja]
+lang_name = "日本語"
+name = "武田 渉"
+role = "博士研究員(Postdoctoral Research Associate)"
+affiliation = "アリゾナ大学 材料科学工学科"
+tagline = "ガラス緩和・結晶化・トポロジカル音響とフォノニクス"
+description = "武田 渉(Wataru Takeda、アリゾナ大学)のウェブサイト。ガラスの緩和、過冷却液体、結晶化、光と物質の相互作用、トポロジカル音響、フォノニクスの研究。"
+nav_index = "ホーム"
+nav_research = "研究"
+nav_publications = "業績"
+nav_cv = "経歴"
+title_research = "研究内容"
+title_publications = "研究業績"
+title_cv = "経歴"
+email_label = "メール"
+footer = "アリゾナ大学 材料科学工学科(米国アリゾナ州ツーソン)"
+download_cv = "CV をダウンロード(PDF)"
+no_publications = "業績リストは更新中です。最新の一覧は Google Scholar をご覧ください。"
+not_found_title = "ページが見つかりません"
+not_found_text = "お探しのページは存在しません。"
+back_home = "ホームに戻る"

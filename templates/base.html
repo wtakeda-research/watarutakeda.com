@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{page_title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" hreflang="en" href="{{url_en}}">
+<link rel="alternate" hreflang="ja" href="{{url_ja}}">
+<link rel="alternate" hreflang="x-default" href="{{url_en}}">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:type" content="website">
+<link rel="icon" href="{{root}}static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{root}}static/style.css">
+</head>
+<body class="theme-{{theme}}">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{base}}index.html">{{name}}</a>
+    <nav class="nav" aria-label="Main">
+      {{nav}}
+      <a class="lang-switch" href="{{switch_href}}" hreflang="{{switch_lang}}" lang="{{switch_lang}}">{{switch_label}}</a>
+    </nav>
+  </div>
+</header>
+{{banner}}
+<main class="wrap">
+{{content}}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>{{footer}}</p>
+    <p>© {{year}} Wataru Takeda</p>
+  </div>
+</footer>
+</body>
+</html>
