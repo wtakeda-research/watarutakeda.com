@@ -43,6 +43,7 @@ def recolour(svg_text: str, theme: str) -> str:
     return pat.sub(lambda x: m[x.group(0).lower()], svg_text)
 
 W, H = 1440, 440
+MOBILE_X0, MOBILE_W = 125, 815   # crop of the scene used on phones
 INK = "#1b1320"
 SW = 4  # outline width
 
@@ -300,8 +301,13 @@ def svg(slim: bool = False, mobile: bool = False, theme: str = "sunset") -> str:
 
 
 def _svg(slim: bool = False, mobile: bool = False) -> str:
-    vb = f"0 190 {W} 230" if slim else f"0 0 {W} {H}"
-    par = ("xMinYMid slice" if mobile else "xMidYMid slice") if slim else ("xMinYMax slice" if mobile else "xMidYMax slice")
+    if slim:
+        vb = f"0 190 {W} 230"
+    elif mobile:
+        vb = f"{MOBILE_X0} 0 {MOBILE_W} {H}"   # cat, cacti and the antenna on the peak
+    else:
+        vb = f"0 0 {W} {H}"
+    par = ("xMinYMid slice" if mobile else "xMidYMid slice") if slim else ("xMidYMax slice" if mobile else "xMidYMax slice")
     sky = (f'<rect width="{W}" height="{H}" fill="#2f4fb5"/>'
            + _wave_band(118, 12, 160, "#e8408f")
            + _wave_band(178, 10, 140, "#f58a1f", phase=1)
