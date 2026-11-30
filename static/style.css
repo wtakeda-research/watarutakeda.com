@@ -36,8 +36,12 @@ a:hover { text-decoration-color: currentColor; }
 .banner { position: relative; overflow: hidden; border-bottom: 3px solid var(--navy); background: #2f4fb5; }
 .banner-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .banner-mobile { display: none; }
-.banner-tall { height: clamp(260px, 32vw, 420px); }
+.banner-tall { height: clamp(260px, calc(100vw * 440 / 1440), 520px); }
 .banner-slim { height: 120px; }
+/* Very wide screens: keep the illustration's proportions and show it as a framed panel */
+@media (min-width: 1700px) {
+  .banner { max-width: 1700px; margin: 0 auto; border-left: 3px solid var(--navy); border-right: 3px solid var(--navy); }
+}
 
 /* Home: name block */
 .hero { display:flex; gap: 32px; align-items:center; padding: 40px 0 8px; }
