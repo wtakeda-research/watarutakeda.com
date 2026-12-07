@@ -46,6 +46,12 @@ def page_file(page: str) -> str:
     return f"{page}.html"
 
 
+def link_file(page: str) -> str:
+    """Link target for a page: home links go to the folder ("./"), matching the
+    canonical URL, so search engines don't treat /index.html as a duplicate of /."""
+    return "./" if page == "index" else page_file(page)
+
+
 def public_url(domain: str, lang: str, page: str) -> str:
     path = lang_prefix(lang) + ("" if page == "index" else page_file(page))
     return f"https://{domain}/{path}"
@@ -139,7 +145,7 @@ def render_nav(lang: str, current: str, t: dict) -> str:
     parts = []
     for page in PAGES:
         cls = ' class="active" aria-current="page"' if page == current else ""
-        parts.append(f'<a href="{page_file(page)}"{cls}>{esc(t["nav_" + page])}</a>')
+        parts.append(f'<a href="{link_file(page)}"{cls}>{esc(t["nav_" + page])}</a>')
     return "\n      ".join(parts)
 
 
@@ -203,8 +209,8 @@ def build() -> None:
         for page in PAGES:
             src = CONTENT / lang / f"{page}.html"
             body = src.read_text(encoding="utf-8")
-            switch_href = (root + lang_prefix(other) + page_file(page)) if lang == "en" \
-                else (root + page_file(page))
+            switch_href = (root + lang_prefix(other) + link_file(page)) if lang == "en" \
+                else (root + link_file(page))
             email_html = (f'<a href="mailto:{esc(site["email"])}">{esc(site["email"])}</a>'
                           if site.get("email") else "")
             scholar_note = ""
@@ -254,11 +260,11 @@ def build() -> None:
     nf_values.update({
         "lang": "en", "root": "/", "base": "/",
         "content": (f'<h1>{esc(t["not_found_title"])}</h1><p>{esc(t["not_found_text"])}</p>'
-                    f'<p><a href="/index.html">{esc(t["back_home"])}</a> · '
-                    f'<a href="/ja/index.html">{esc(cfg["ja"]["back_home"])}</a></p>'),
+                    f'<p><a href="/">{esc(t["back_home"])}</a> · '
+                    f'<a href="/ja/">{esc(cfg["ja"]["back_home"])}</a></p>'),
         "page_title": esc(t["not_found_title"]), "nav": "", "banner": "",
         "canonical": f"https://{domain}/404.html", "jsonld": "", "url_en": f"https://{domain}/",
-        "url_ja": f"https://{domain}/ja/", "switch_href": "/ja/index.html",
+        "url_ja": f"https://{domain}/ja/", "switch_href": "/ja/",
         "switch_lang": "ja", "switch_label": esc(cfg["ja"]["lang_name"]), "year": year, "theme": THEME,
     })
     (OUT / "404.html").write_text(fill(nf, nf_values, "/", "404"), encoding="utf-8")
