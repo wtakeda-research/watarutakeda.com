@@ -211,6 +211,7 @@ def build() -> None:
             body = src.read_text(encoding="utf-8")
             switch_href = (root + lang_prefix(other) + link_file(page)) if lang == "en" \
                 else (root + link_file(page))
+            switch_href = switch_href.replace("/./", "/").replace("../.", "..") if switch_href.endswith("./") else switch_href
             email_html = (f'<a href="mailto:{esc(site["email"])}">{esc(site["email"])}</a>'
                           if site.get("email") else "")
             scholar_note = ""
